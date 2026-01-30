@@ -1,0 +1,20 @@
+Errors
+    Absolute
+        Add up the differences between the expected and its output
+    SSE
+        squares abs error up
+    MSE
+        SSE/number of points
+    SMSE
+        square root of MSE (puts it back into feature units)
+Training
+    Validation
+        splits the test to evaluate different parameters
+    Stratify
+        balance the data you have so its more representative of the real world
+    Cross-Validation
+        runs folds to evaluate continously
+
+    Code ex
+        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+        kf = KFold(n_splits=5, shuffle=True, random_state=42)
