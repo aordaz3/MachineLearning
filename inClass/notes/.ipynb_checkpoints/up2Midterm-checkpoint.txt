@@ -1,0 +1,97 @@
+Errors
+    Absolute
+        Add up the differences between the expected and its output
+    SSE
+        squares abs error up
+    MSE
+        SSE/number of points
+    SMSE
+        square root of MSE (puts it back into feature units)
+Training
+    Validation
+        splits the test to evaluate different parameters
+    Stratify
+        balance the data you have so its more representative of the real world
+    Cross-Validation
+        runs folds to evaluate continuously
+
+    Code ex
+        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+        kf = KFold(n_splits=5, shuffle=True, random_state=42)
+
+
+Regression
+    spits out number, not class (hot and cold vs temperature)
+    L1 - absolute error (if you have outliers)
+    L2 - SSE (most common)
+
+    BEWARE OF CORRELATION VS CAUSATION - only shows correlation not that it causes it
+
+    how to classify
+        use a sigmoid ~ (Logistic regression)
+        put it into a log odds space
+            log(P / 1-P )
+                solve for P, get a sigmoid!
+                *odds = p/1-p
+        1) do probiblity
+        2) calc odds
+        3) take log of the odds
+        4) do linear regression on the log odds
+
+Regulariztion
+    minimizes the weights
+    avoids overfitting, adds penalty to our equation to discourge weights from going crazy
+    Ridge (l2 = squared)
+        normal loss + x(SUM{w^2})
+    LASSO (l1 = linear)
+        normal loss + x(Sum{|w|})
+            dosent maginfy and lets w < 1 have normal impact
+            this will make it go to 0 faster
+    Elastic Net
+        comibines Ridge and Lasso
+        adds complexity
+        have to mess with parameters to get it nice in bewtween
+    lots of features highly correlated elastic will keep the whole group lasso will randomly pick one it likes
+
+Decision Trees
+    Prone to overfitting
+    Purity 1 - all of this instance are the same target
+
+    Methods of avoiding over fit
+        Entropy = Sum[probability log_2_(probability)]
+
+        Gain = Sum[ |Sj|/|S| ] - Entropy
+            weighted sum
+
+        Gini
+
+        split on lower
+
+SUPPORT VECTOR MACHINES
+    find a boundry
+    maximize the the normal vector
+        becomes a constrains optimization problem 
+        this is called the margin (m)
+    but if its not symemtric it sometimes has trouble (linearly seperable)
+    to fix it we add slack variable (error)
+    we still have problems so we can transform it to another space!
+        add feature
+        Kernel trick
+            pairwise inner products
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

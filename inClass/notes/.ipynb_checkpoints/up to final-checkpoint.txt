@@ -1,0 +1,120 @@
+PERCEPTRONS
+
+    x_1 -> w1 \
+    x_2 -> w2 --- $ - fire or no fire
+    x_3 -> w3 /
+
+    inputs get summed to determine out put
+
+    to learn weights
+        change in weight = learning rate(target - current output)
+    to learn thersold
+        change $ to zero and add input = 1 (bias) it will learn the thresold as it runs
+
+    gradient decent (derived from taking derivate 1/2 SSE)
+
+    to handle non linear outputs - use sigmoid
+
+NETWORKS
+
+    we can combine perceptrons to make better models
+    you can change which activation functions
+
+    UNIVERSAL FUNCTION APROX
+        given error we can find a neural netwrok to make it happen
+        but this can be expensive which merits the use of other models
+
+    it simplfies to matrix mutiplication
+
+    BACK PROPAGATION
+        run the netowrk get our output, find error vaule, send it back
+        but we its hard to compare error in the muck so it gets weighted
+            Backpropagation computes the partial derivatives (gradient) of the loss function 
+            gradient descent then uses these gradients to update weights and biases to minimize error.
+
+    GRADIENT DECENT
+        follow deriavte of loss curve (we do t - z)
+        use slope to determine how far you step (higher slope = bigger step)
+        learning rate is the step
+
+    CHANGE WIEGHT = C $ Z
+    C = learning rate
+    Z = output
+    $ for output = (T-z) f'(net)
+    $ for hidden = sum(T-Z) f'(net)
+
+    SOFTMAX
+        convert a vector of raw, real-valued scores (logits) into a probability distribution
+        e^net / sum(e^net)
+
+ENSEMBLE LEARNING
+    combining all the models, they wont make the same mistake
+    VOTING
+        majority wins
+    STACKING
+        It works by training base models on the dataset, 
+        then using their predictions as input features to train a final
+    CASCADE
+        Each classifier uses the original dataset along with new attributes derived from the predictions of previous models
+    DELEGATING
+        assigning specific ML-related tasks—such as data labeling, model training, or feature engineering to each model
+    BAGGING
+        randomly resample the trainng set to avoid outliers
+    RANDOM FORREST
+        decsion tree + bagging
+        the forrest gets a random subset and together they make the decsion
+    BOOSTING
+        weighted votes
+
+CLUSTERING
+    kinda strange, used when we dont have labels
+    just need someway to determine similarity
+    HIERARCHICAL 
+        everyone starts in their own and they grow
+        build dendrogram
+        then decide how many clusters you need
+    WARD LINKAGE
+        measures the distance to centorids, steps up and minimizuze distance to new centroid
+    SINGLE
+        closests
+    AVG
+        all disantces
+    COMPLETE
+        fartherest guy (inclass)
+    K-MEANS
+        pick K clusters
+        pick K instances randomly
+        group each instace with the closest centroid
+        recalculate
+        move (CoM or closest point)
+        stopped when no change in centroid
+
+        bad for no patterns, diffrent sizes
+    DBSCAN
+        lets density guide the algo
+
+CURSE OF DIMENSIONALITY
+    the more dimensions you add, increases learning required exponetially
+    so the question is which features have more weight
+FEATURE SELECTION
+    find a subset that maintains the relevant info
+    FILTER
+        run models on 1 feature, sort by perfomce choose the n best
+    WRAPPER
+        split features into subests
+    PCA
+        Linear operator
+        take data, center it and orentate it
+        (put it inot a new basis)
+        it uses the cov matrix
+        takes the eigen vectors and values, higher eigen values determine importance of feature
+        if you normalize the eighn values then youll get a percentage it decribes the variance
+    TSNE
+        t-dist, stochastic neighboring embeding
+        pick new demsion, randmily scatter shuffle based on how they fit orginal distance matrix until distance converges
+    UMAP
+        uniform manifold approximation and projection
+        similar to t-SNE but assumes distrubution on a manifold in less dimensions
+        k nearest neighbors -> prob edge stregnths -> fuzzy graph ->gradient decent
+
+
